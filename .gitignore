@@ -8,3 +8,5 @@ __pycache__/
 .vscode/
 node_modules/
 dist/
+chroma_db/
+uploaded_documents/
