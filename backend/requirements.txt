@@ -1,0 +1,10 @@
+
+fastapi
+uvicorn[standard]
+python-multipart
+pydantic-settings
+pymupdf
+sentence-transformers
+google-genai
+python-dotenv
+chromadb

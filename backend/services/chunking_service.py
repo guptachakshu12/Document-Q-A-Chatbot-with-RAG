@@ -1,30 +1,36 @@
 
 def split_text_into_chunks(
-    text: str,
+    extracted_pages: list[dict],
     chunk_size: int = 500,
     chunk_overlap: int = 50
-) -> list[str]:
-
-    if not text.strip():
-        return []
-
+):
     if chunk_size <= 0:
         raise ValueError("Chunk size must be positive")
 
     if chunk_overlap < 0 or chunk_overlap >= chunk_size:
         raise ValueError("Chunk overlap must be smaller than chunk size")
 
-    words = text.split()
     chunks = []
+    pages = []
 
-    start = 0
+    for page_data in extracted_pages:
 
-    while start < len(words):
-        end = start + chunk_size
+        text = page_data["text"]
 
-        chunk = " ".join(words[start:end])
-        chunks.append(chunk)
+        if not text.strip():
+            continue
 
-        start += chunk_size - chunk_overlap
+        words = text.split()
+        start = 0
 
-    return chunks
+        while start < len(words):
+            end = start + chunk_size
+
+            chunk = " ".join(words[start:end])
+
+            chunks.append(chunk)
+            pages.append(page_data["page"])
+
+            start += chunk_size - chunk_overlap
+
+    return chunks, pages
