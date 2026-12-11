@@ -27,8 +27,8 @@ def store_documents(
     if not (len(chunks) == len(embeddings) == len(metadatas)):
         raise ValueError("Chunks, embeddings and metadata lengths must match")
 
-    ids = [f"chunk_{i}" for i in range(collection.count(),
-                                        collection.count() + len(chunks))]
+    import uuid
+    ids = [str(uuid.uuid4()) for _ in chunks]
 
     collection.add(
         ids=ids,
@@ -60,8 +60,49 @@ def search_documents(query_embedding: list[float], top_k: int = 3):
         )
     ]
 
+def get_all_documents():
+    # Get metadata for all stored chunks.
+    results = collection.get(include=["metadatas"])
 
-def delete_documents(document_name: str):
-    collection.delete(
-        where={"filename": document_name}
+    documents = {}
+
+    for metadata in results["metadatas"]:
+
+        document_id = metadata.get("document_id")
+
+        if not document_id:
+            continue
+
+        if document_id not in documents:
+            documents[document_id] = {
+                "document_id": document_id,
+                "filename": metadata["filename"],
+                "total_chunks": 0
+            }
+
+        documents[document_id]["total_chunks"] += 1
+
+    return list(documents.values())
+
+
+def delete_documents(document_id: str):
+    # Find all chunks that belong to this document.
+    results = collection.get(
+        where={"document_id": document_id},
+        include=["metadatas"]
     )
+    if not results["ids"]:
+        return None
+
+    file_path = results["metadatas"][0].get("file_path")
+
+    collection.delete(where={"document_id": document_id})
+
+    if file_path and Path(file_path).exists():
+        Path(file_path).unlink()
+
+    return True
+
+
+
+

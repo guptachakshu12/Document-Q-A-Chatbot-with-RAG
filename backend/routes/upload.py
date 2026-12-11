@@ -8,6 +8,7 @@ from backend.services.vector_service import store_documents
 
 from pathlib import Path
 import shutil
+import uuid
 
 router = APIRouter(
     prefix="/documents",
@@ -26,8 +27,11 @@ async def upload_document(file: UploadFile = File(...)):
             status_code=400,
             detail="Only PDF files are allowed"
         )
+        
+    document_id = str(uuid.uuid4())
 
-    file_path = UPLOAD_DIR / Path(file.filename).name
+
+    file_path = UPLOAD_DIR / f"{document_id}_{Path(file.filename).name}"
 
     try:
 
@@ -54,7 +58,9 @@ async def upload_document(file: UploadFile = File(...)):
 
         metadatas = [
             {
+                "document_id": document_id,
                 "filename": file.filename,
+                "file_path": str(file_path),
                 "page": pages[i]
             }
             for i in range(len(chunks))
@@ -81,6 +87,9 @@ async def upload_document(file: UploadFile = File(...)):
         raise
 
     except Exception as e:
+        if file_path.exists():
+            file_path.unlink()
+
         raise HTTPException(
             status_code=500,
             detail=f"Upload failed: {str(e)}"

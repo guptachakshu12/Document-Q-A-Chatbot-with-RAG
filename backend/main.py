@@ -1,8 +1,8 @@
-
 from fastapi import FastAPI
 from fastapi.middleware.cors import CORSMiddleware
 from backend.routes.upload import router as upload_router
 from backend.routes.ask import router as ask_router
+from backend.routes.documents import router as documents_router
 
 app = FastAPI(
     title="Document Q&A Chatbot",
@@ -22,6 +22,7 @@ app.add_middleware(
 
 app.include_router(upload_router)
 app.include_router(ask_router, tags=["Question Answering"])
+app.include_router(documents_router)
 
 
 @app.get("/")
