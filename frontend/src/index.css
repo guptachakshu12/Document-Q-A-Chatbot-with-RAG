@@ -1,0 +1,251 @@
+
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+body {
+  min-width: 320px;
+  min-height: 100vh;
+  background: #ffffff;
+}
+
+/* Document Count Card */
+
+.document-count-card {
+  display: inline-flex;
+  align-items: center;
+  gap: 14px;
+  padding: 16px 22px;
+  margin: 20px 0;
+  background: #ffffff;
+  border: 1px solid #e5e7eb;
+  border-radius: 12px;
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.04);
+}
+
+.document-count-icon {
+  width: 46px;
+  height: 46px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: #eef2ff;
+  color: #6366f1;
+  border-radius: 10px;
+}
+
+.document-count-card h3 {
+  font-size: 23px;
+  color: #111827;
+  margin-bottom: 3px;
+}
+
+.document-count-card p {
+  font-size: 13px;
+  color: #64748b;
+}
+
+/* =====================================
+   AI CHAT MARKDOWN FORMATTING
+===================================== */
+
+.markdown-content {
+  margin-top: 8px;
+  line-height: 1.7;
+  overflow-wrap: anywhere;
+}
+
+.markdown-content p {
+  margin-bottom: 12px;
+}
+
+.markdown-content h1,
+.markdown-content h2,
+.markdown-content h3 {
+  margin: 14px 0 8px;
+  font-weight: 700;
+  color: #111827;
+}
+
+.markdown-content ul,
+.markdown-content ol {
+  padding-left: 24px;
+  margin: 8px 0 12px;
+}
+
+.markdown-content li {
+  margin-bottom: 6px;
+}
+
+.markdown-content strong {
+  font-weight: 700;
+  color: #111827;
+}
+
+.markdown-content code {
+  background: #f1f5f9;
+  padding: 2px 5px;
+  border-radius: 4px;
+}
+
+/* Uploaded Documents Layout */
+
+.document-list {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.document-card {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  padding: 16px;
+  border: 1px solid #e2e8f0;
+  border-radius: 10px;
+  background: #ffffff;
+  width: 100%;
+}
+
+.document-card-left {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  min-width: 0;
+  flex: 1;
+}
+
+.document-card-icon {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+  color: #6366f1;
+  background: #eef2ff;
+  padding: 12px;
+  border-radius: 9px;
+}
+
+.document-card-info {
+  min-width: 0;
+}
+
+.document-card-info h3 {
+  font-size: 14px;
+  font-weight: 600;
+  color: #1e293b;
+  overflow-wrap: anywhere;
+  margin-bottom: 6px;
+}
+
+.document-card-info p {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  font-size: 12px;
+  color: #64748b;
+}
+
+.document-card-actions {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  flex-shrink: 0;
+}
+
+.document-card-actions button,
+.document-card-actions a {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 8px;
+  border: none;
+  border-radius: 7px;
+  background: #f1f5f9;
+  color: #475569;
+  cursor: pointer;
+  text-decoration: none;
+}
+
+.document-card-actions button:hover,
+.document-card-actions a:hover {
+  background: #e2e8f0;
+}
+
+.document-card-actions .delete-document-btn {
+  color: #ef4444;
+  background: #fef2f2;
+}
+
+.document-card-actions .delete-document-btn:hover {
+  background: #fee2e2;
+}
+
+@media (max-width: 550px) {
+  .document-card {
+    flex-wrap: wrap;
+  }
+
+  .document-card-actions {
+    margin-left: auto;
+  }
+}
+
+
+/* Source Citations */
+
+.source-citations-list {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 10px;
+  margin-top: 10px;
+}
+
+.source-citation {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 9px 12px;
+  background: #f8fafc;
+  border: 1px solid #e2e8f0;
+  border-radius: 8px;
+  color: #475569;
+  max-width: 100%;
+}
+
+.source-citation-info {
+  display: flex;
+  flex-direction: column;
+  gap: 3px;
+  min-width: 0;
+}
+
+.source-citation-info strong {
+  font-size: 12px;
+  color: #334155;
+  overflow-wrap: anywhere;
+}
+
+.source-citation-info span {
+  font-size: 11px;
+  color: #64748b;
+}
+
+.source-citation > svg {
+  flex-shrink: 0;
+}
+
+.message-sources {
+  margin: 12px 0 16px 45px;
+}
+
+.message-sources h4 {
+  font-size: 13px;
+  font-weight: 600;
+  color: #475569;
+  margin-bottom: 8px;
+}
