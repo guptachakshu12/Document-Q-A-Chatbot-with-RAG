@@ -1,10 +1,16 @@
 
 import { useState } from "react";
-import { Link } from "react-router-dom";
+import { Link, useNavigate } from "react-router-dom";
 import { Eye, EyeOff, FileText, Sparkles } from "lucide-react";
 
+const API_URL = "http://127.0.0.1:8000";
+
 function Register() {
+  const navigate = useNavigate();
+
   const [showPassword, setShowPassword] = useState(false);
+  const [loading, setLoading] = useState(false);
+  const [error, setError] = useState("");
 
   const [formData, setFormData] = useState({
     name: "",
@@ -20,15 +26,54 @@ function Register() {
     });
   }
 
-  function handleRegister(e) {
+  async function handleRegister(e) {
     e.preventDefault();
+    setError("");
 
     if (formData.password !== formData.confirmPassword) {
-      alert("Passwords do not match.");
+      setError("Passwords do not match.");
       return;
     }
 
-    alert("Registration UI is ready. Backend authentication is not connected yet.");
+    if (formData.password.length < 8) {
+      setError("Password must contain at least 8 characters.");
+      return;
+    }
+
+    try {
+      setLoading(true);
+
+      const response = await fetch(`${API_URL}/auth/register`, {
+        method: "POST",
+        headers: {
+          "Content-Type": "application/json"
+        },
+        body: JSON.stringify({
+          name: formData.name.trim(),
+          email: formData.email.trim(),
+          password: formData.password
+        })
+      });
+
+      const data = await response.json();
+
+      if (!response.ok) {
+        throw new Error(
+          data.detail || "Registration failed. Please try again."
+        );
+      }
+
+      alert("Account created successfully! Please sign in.");
+
+      navigate("/login");
+
+    } catch (err) {
+      setError(
+        err.message || "Unable to connect to the server."
+      );
+    } finally {
+      setLoading(false);
+    }
   }
 
   return (
@@ -124,8 +169,22 @@ function Register() {
               required
             />
 
-            <button type="submit" className="auth-submit">
-              Create Account
+            {error && (
+              <p style={{
+                color: "#dc2626",
+                fontSize: "14px",
+                marginTop: "10px"
+              }}>
+                {error}
+              </p>
+            )}
+
+            <button
+              type="submit"
+              className="auth-submit"
+              disabled={loading}
+            >
+              {loading ? "Creating Account..." : "Create Account"}
             </button>
 
           </form>

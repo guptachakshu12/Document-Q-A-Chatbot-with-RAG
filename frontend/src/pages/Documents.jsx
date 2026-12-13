@@ -23,12 +23,34 @@ function Documents() {
   const [message, setMessage] = useState("");
   const [error, setError] = useState("");
 
+  // Authentication
+  const token = localStorage.getItem("access_token");
+
+  const getAuthHeaders = () => ({
+    Authorization: `Bearer ${token}`
+  });
+
+  // Handle expired authentication
+  const handleUnauthorized = () => {
+    localStorage.removeItem("access_token");
+    localStorage.removeItem("user");
+    window.location.href = "/login";
+  };
+
+  // FETCH DOCUMENTS
   const fetchDocuments = async () => {
     setLoading(true);
     setError("");
 
     try {
-      const response = await fetch(`${API_URL}/documents`);
+      const response = await fetch(`${API_URL}/documents`, {
+        headers: getAuthHeaders()
+      });
+
+      if (response.status === 401) {
+        handleUnauthorized();
+        return;
+      }
 
       if (!response.ok) {
         throw new Error("Unable to load documents.");
@@ -41,6 +63,7 @@ function Documents() {
         : data.documents || [];
 
       setDocuments(documentList);
+
     } catch (err) {
       setError(err.message);
     } finally {
@@ -52,6 +75,7 @@ function Documents() {
     fetchDocuments();
   }, []);
 
+  // UPLOAD DOCUMENT
   const handleUpload = async (file) => {
     if (!file) return;
 
@@ -67,9 +91,15 @@ function Documents() {
         `${API_URL}/documents/upload`,
         {
           method: "POST",
+          headers: getAuthHeaders(),
           body: formData
         }
       );
+
+      if (response.status === 401) {
+        handleUnauthorized();
+        return;
+      }
 
       const data = await response.json();
 
@@ -80,6 +110,7 @@ function Documents() {
       setMessage("Document uploaded successfully!");
 
       await fetchDocuments();
+
     } catch (err) {
       setError(err.message);
     } finally {
@@ -87,6 +118,7 @@ function Documents() {
     }
   };
 
+  // DELETE DOCUMENT
   const handleDelete = async (documentId) => {
     const confirmed = window.confirm(
       "Are you sure you want to delete this document?"
@@ -100,8 +132,16 @@ function Documents() {
     try {
       const response = await fetch(
         `${API_URL}/documents/${documentId}`,
-        { method: "DELETE" }
+        {
+          method: "DELETE",
+          headers: getAuthHeaders()
+        }
       );
+
+      if (response.status === 401) {
+        handleUnauthorized();
+        return;
+      }
 
       if (!response.ok) {
         throw new Error("Unable to delete document.");
@@ -110,11 +150,13 @@ function Documents() {
       setMessage("Document deleted successfully!");
 
       await fetchDocuments();
+
     } catch (err) {
       setError(err.message);
     }
   };
 
+  // SEARCH DOCUMENTS
   const filteredDocuments = documents.filter((doc) => {
     const name = doc.filename || doc.name || "";
 

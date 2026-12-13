@@ -1,22 +1,67 @@
 
 import { useState } from "react";
-import { Link } from "react-router-dom";
+import { Link, useNavigate } from "react-router-dom";
 import { Eye, EyeOff, FileText, Sparkles } from "lucide-react";
 
+const API_URL = "http://127.0.0.1:8000";
+
 function Login() {
+  const navigate = useNavigate();
+
   const [showPassword, setShowPassword] = useState(false);
   const [email, setEmail] = useState("");
   const [password, setPassword] = useState("");
+  const [loading, setLoading] = useState(false);
+  const [error, setError] = useState("");
 
-  function handleLogin(e) {
+  async function handleLogin(e) {
     e.preventDefault();
+    setError("");
 
-    if (!email || !password) {
-      alert("Please enter your email and password.");
-      return;
+    try {
+      setLoading(true);
+
+      const response = await fetch(`${API_URL}/auth/login`, {
+        method: "POST",
+        headers: {
+          "Content-Type": "application/json"
+        },
+        body: JSON.stringify({
+          email: email.trim(),
+          password: password
+        })
+      });
+
+      const data = await response.json();
+
+      if (!response.ok) {
+        throw new Error(
+          data.detail || "Invalid email or password."
+        );
+      }
+
+      // Store JWT token
+      localStorage.setItem(
+        "access_token",
+        data.access_token
+      );
+
+      // Store logged-in user details
+      localStorage.setItem(
+        "user",
+        JSON.stringify(data.user)
+      );
+
+      // Redirect to dashboard
+      navigate("/dashboard");
+
+    } catch (err) {
+      setError(
+        err.message || "Unable to connect to the server."
+      );
+    } finally {
+      setLoading(false);
     }
-
-    alert("Login UI is ready. Authentication will be connected later.");
   }
 
   return (
@@ -90,8 +135,22 @@ function Login() {
               </button>
             </div>
 
-            <button type="submit" className="auth-submit">
-              Sign In
+            {error && (
+              <p style={{
+                color: "#dc2626",
+                fontSize: "14px",
+                marginTop: "10px"
+              }}>
+                {error}
+              </p>
+            )}
+
+            <button
+              type="submit"
+              className="auth-submit"
+              disabled={loading}
+            >
+              {loading ? "Signing In..." : "Sign In"}
             </button>
 
           </form>
