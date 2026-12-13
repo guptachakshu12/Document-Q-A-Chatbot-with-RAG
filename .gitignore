@@ -10,3 +10,6 @@ node_modules/
 dist/
 chroma_db/
 uploaded_documents/
+# SQLite database
+chat_history.db
+chat_history.db-journal
