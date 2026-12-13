@@ -264,10 +264,6 @@ ALGORITHM=HS256
 
 EMBEDDING_MODEL=all-MiniLM-L6-v2
 
-CHUNK_SIZE=500
-CHUNK_OVERLAP=50
-
-TOP_K=4
 ```
 
 Replace the placeholder values with your actual credentials and configuration.
