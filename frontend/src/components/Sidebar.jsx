@@ -3,7 +3,6 @@ import {
   LayoutDashboard,
   FileText,
   MessageSquare,
-  Settings,
   LogOut,
   Brain
 } from "lucide-react";
@@ -38,7 +37,10 @@ function Sidebar() {
         <div className="logo-icon">
           <Brain size={24} />
         </div>
-        <h2>KnowFlow <span>AI</span></h2>
+
+        <h2>
+          KnowFlow <span>AI</span>
+        </h2>
       </div>
 
       <div className="sidebar-menu">
@@ -63,10 +65,6 @@ function Sidebar() {
       </div>
 
       <div className="sidebar-bottom">
-        <Link to="/settings" className="sidebar-link">
-          <Settings size={19} />
-          <span>Settings</span>
-        </Link>
 
         <Link to="/login" className="sidebar-link">
           <LogOut size={19} />
@@ -77,6 +75,7 @@ function Sidebar() {
           <span>KnowFlow AI</span>
           <small>Intelligent Document Assistant</small>
         </div>
+
       </div>
 
     </aside>
