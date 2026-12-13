@@ -50,28 +50,22 @@ The application retrieves relevant information from uploaded documents and gener
 ## 📸 Screenshots
 
 ### 1. Login Page
-
-![Login Page](screenshots/login.png)
+<img width="1917" height="917" alt="Screenshot 2026-12-14 022522" src="https://github.com/user-attachments/assets/e534c969-9b55-4a03-acac-0b3d8bcfcbc0" />
 
 ### 2. Registration Page
-
-![Registration Page](screenshots/register.png)
+<img width="1917" height="922" alt="Screenshot 2026-12-14 022635" src="https://github.com/user-attachments/assets/8eade998-8c75-416c-ac14-a8dabf699486" />
 
 ### 3. Dashboard
-
-![Dashboard](screenshots/dashboard.png)
+<img width="1910" height="927" alt="Screenshot 2026-12-14 022550" src="https://github.com/user-attachments/assets/2e809b2b-af0a-4454-b860-89ab6767e71f" />
 
 ### 4. Document Management
-
-![Document Management](screenshots/documents.png)
+<img width="1917" height="917" alt="Screenshot 2026-12-14 022602" src="https://github.com/user-attachments/assets/e1eaf786-7325-4745-97c9-d4b7a2299d31" />
 
 ### 5. AI Chat Interface
-
-![AI Chat Interface](screenshots/chat.png)
+<img width="1917" height="915" alt="Screenshot 2026-12-14 022615" src="https://github.com/user-attachments/assets/9f1aa1f7-de28-42bc-a7b9-e787a7f69ee6" />
 
 ### 6. Source Citations
-
-![Source Citations](screenshots/source-citations.png)
+<img width="1912" height="936" alt="Screenshot 2026-12-14 022719" src="https://github.com/user-attachments/assets/35ae57c5-0b9d-45c7-b15c-6734b22f71b5" />
 
 ## 🛠️ Technology Stack
 
