@@ -1,10 +1,11 @@
-from fastapi import APIRouter, UploadFile, File, HTTPException
+from fastapi import APIRouter, UploadFile, File, HTTPException, Depends
 
 from backend.services.document_service import extract_text_from_pdf
 from backend.services.chunking_service import split_text_into_chunks
 from backend.services.embedding_service import generate_embeddings
 from backend.services.vector_service import store_documents
-
+from backend.models.user import User
+from backend.dependencies.auth import get_current_user
 
 from pathlib import Path
 import shutil
@@ -20,7 +21,7 @@ UPLOAD_DIR.mkdir(parents=True, exist_ok=True)
 
 
 @router.post("/upload")
-async def upload_document(file: UploadFile = File(...)):
+async def upload_document(file: UploadFile = File(...), current_user: User = Depends(get_current_user)):
 
     if not file.filename.lower().endswith(".pdf"):
         raise HTTPException(
@@ -59,6 +60,7 @@ async def upload_document(file: UploadFile = File(...)):
         metadatas = [
             {
                 "document_id": document_id,
+                "user_id": str(current_user.id),
                 "filename": file.filename,
                 "file_path": str(file_path),
                 "page": pages[i]
